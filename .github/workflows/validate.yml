@@ -49,8 +49,15 @@ jobs:
           uv sync --locked
           uv run ruff format --check .
           uv run ruff check .
-          uv run pytest -q
+          uv run --locked coverage run -m pytest -q
+          uv run --locked coverage xml
           uv run python scripts/verify_interop_fixtures.py
+      - uses: codecov/codecov-action@v7
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: coverage.xml
+          disable_search: true
+          fail_ci_if_error: false
 
   homeassistant-matrix:
     name: Home Assistant ${{ matrix.homeassistant }}
