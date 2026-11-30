@@ -1,0 +1,126 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Collega Octi",
+        "description": "Incolla il contenuto completo di collegamento generato da Octi. Contiene credenziali e deve essere mantenuto segreto.",
+        "data": {
+          "linking_payload": "Contenuto di collegamento"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Autenticati di nuovo con Octi",
+        "description": "Incolla un nuovo contenuto di collegamento generato da Octi per lo stesso account e server.",
+        "data": {
+          "linking_payload": "Contenuto di collegamento"
+        }
+      }
+    },
+    "error": {
+      "invalid_payload": "Il contenuto di collegamento non è valido.",
+      "unsupported_encryption": "Questa modalità di crittografia di Octi non è ancora supportata.",
+      "invalid_auth": "Il codice di condivisione o le credenziali di Octi sono stati rifiutati.",
+      "cannot_connect": "Impossibile connettersi a Octi."
+    },
+    "abort": {
+      "already_configured": "Questo account Octi è già configurato.",
+      "reauth_successful": "La nuova autenticazione è riuscita."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery": {
+        "name": "Batteria"
+      },
+      "power_status": {
+        "name": "Stato di alimentazione"
+      },
+      "battery_health": {
+        "name": "Stato della batteria"
+      },
+      "battery_temperature": {
+        "name": "Temperatura della batteria"
+      },
+      "current_now": {
+        "name": "Corrente istantanea"
+      },
+      "current_average": {
+        "name": "Corrente media"
+      },
+      "charge_full_at": {
+        "name": "Carica completa stimata"
+      },
+      "charge_empty_at": {
+        "name": "Esaurimento stimato"
+      },
+      "charge_full_since": {
+        "name": "Carica completa da"
+      },
+      "charge_speed": {
+        "name": "Velocità di carica"
+      },
+      "wifi_ssid": {
+        "name": "SSID Wi-Fi"
+      },
+      "connection_type": {
+        "name": "Tipo di connessione"
+      },
+      "device_platform": {
+        "name": "Piattaforma"
+      },
+      "device_client_version": {
+        "name": "Versione del client"
+      },
+      "device_last_seen": {
+        "name": "Ultimo aggiornamento"
+      },
+      "device_added_at": {
+        "name": "Aggiunto il"
+      },
+      "device_capabilities": {
+        "name": "Funzionalità"
+      },
+      "meta_device_label": {
+        "name": "Etichetta del dispositivo"
+      },
+      "meta_device_type": {
+        "name": "Tipo di dispositivo"
+      },
+      "meta_octi_version": {
+        "name": "Versione di Octi"
+      },
+      "meta_octi_git_sha": {
+        "name": "Build di Octi"
+      },
+      "meta_device_booted_at": {
+        "name": "Avvio del dispositivo"
+      },
+      "meta_android_version": {
+        "name": "Versione di Android"
+      },
+      "meta_android_api_level": {
+        "name": "Livello API di Android"
+      },
+      "meta_android_security_patch": {
+        "name": "Patch di sicurezza di Android"
+      },
+      "meta_os_type": {
+        "name": "Sistema operativo"
+      },
+      "meta_os_version": {
+        "name": "Versione del sistema operativo"
+      },
+      "clipboard": {
+        "name": "Appunti"
+      },
+      "apps": {
+        "name": "App installate"
+      }
+    },
+    "button": {
+      "sync": {
+        "name": "Sincronizza ora"
+      }
+    }
+  }
+}

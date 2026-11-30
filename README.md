@@ -76,6 +76,14 @@ The integration performs a periodic safety refresh every five minutes. WebSocket
 
 The **Sync now** button requests an immediate refresh of all devices and modules. It does not enable clipboard/apps or perform any peer write action.
 
+### Interface language
+
+The development version includes English and Italian text for configuration, reauthentication
+and entity labels; see [Unreleased changes](CHANGELOG.md#unreleased) for release availability.
+Home Assistant selects the translated labels using its language settings, with English as the
+fallback for other languages. Entity IDs and names you have customized are preserved on upgrade.
+Device names, Wi-Fi SSIDs and raw protocol values such as `CHARGING` remain unchanged.
+
 ## Screenshot
 
 This redacted Home Assistant 2026.8.2 view shows the Octi service device, diagnostic values,
