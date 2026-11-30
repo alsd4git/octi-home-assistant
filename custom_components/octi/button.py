@@ -28,7 +28,7 @@ class OctiSyncButton(CoordinatorEntity[OctiCoordinator], ButtonEntity):
     _attr_entity_category = EntityCategory.CONFIG
     _attr_has_entity_name = True
     _attr_icon = "mdi:sync"
-    _attr_name = "Sync now"
+    _attr_translation_key = "sync"
 
     def __init__(self, coordinator: OctiCoordinator, entry_id: str) -> None:
         super().__init__(coordinator)
