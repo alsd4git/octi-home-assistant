@@ -12,6 +12,11 @@ This project is independent from the Octi Android and web clients and is not an 
 
 Early beta. The integration has been exercised against a real Home Assistant Docker installation and the pinned Octi interoperability fixtures. It is not in the HACS default catalog yet.
 
+Install a [published release](https://github.com/alsd4git/octi-home-assistant/releases) through the
+HACS custom repository below. Changes listed under [Unreleased](CHANGELOG.md#unreleased) are
+development changes and become available in a release only after it is published. The
+[release and HACS checklist](docs/06-hacs-publishing.md) tracks that preparation separately.
+
 The first milestone is a read-mostly integration that can:
 
 - UI-based setup from an Octi linking payload;
