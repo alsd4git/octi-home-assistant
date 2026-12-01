@@ -30,38 +30,45 @@ from .payloads import (
 )
 
 _METADATA_FIELDS = (
-    ("device_label", "Device label", "deviceLabel"),
-    ("device_type", "Device type", "deviceType"),
-    ("octi_version", "Octi version", "octiVersionName"),
-    ("octi_git_sha", "Octi build", "octiGitSha"),
-    ("device_booted_at", "Device booted", "deviceBootedAt"),
-    ("android_version", "Android version", "androidVersionName"),
-    ("android_api_level", "Android API level", "androidApiLevel"),
-    ("android_security_patch", "Android security patch", "androidSecurityPatch"),
-    ("os_type", "Operating system", "osType"),
-    ("os_version", "OS version", "osVersionName"),
+    ("device_label", "deviceLabel"),
+    ("device_type", "deviceType"),
+    ("octi_version", "octiVersionName"),
+    ("octi_git_sha", "octiGitSha"),
+    ("device_booted_at", "deviceBootedAt"),
+    ("android_version", "androidVersionName"),
+    ("android_api_level", "androidApiLevel"),
+    ("android_security_patch", "androidSecurityPatch"),
+    ("os_type", "osType"),
+    ("os_version", "osVersionName"),
 )
 
 _DEVICE_FIELDS = (
-    ("platform", "Platform", "platform"),
-    ("client_version", "Client version", "version"),
-    ("last_seen", "Last update", "lastSeen"),
-    ("added_at", "Added at", "addedAt"),
-    ("capabilities", "Capabilities", "capabilities"),
+    ("platform", "platform"),
+    ("client_version", "version"),
+    ("last_seen", "lastSeen"),
+    ("added_at", "addedAt"),
+    ("capabilities", "capabilities"),
 )
 
 _POWER_FIELDS = (
-    ("battery_health", "Battery health", "battery.health"),
-    ("battery_temperature", "Battery temperature", "battery.temp"),
-    ("current_now", "Current now", "chargeIO.currentNow"),
-    ("current_average", "Average current", "chargeIO.currentAvg"),
-    ("charge_full_at", "Estimated full", "chargeIO.fullAt"),
-    ("charge_empty_at", "Estimated empty", "chargeIO.emptyAt"),
-    ("charge_full_since", "Full since", "chargeIO.fullSince"),
-    ("charge_speed", "Charge speed", "chargeIO.currentNow"),
+    ("battery_health", "battery.health"),
+    ("battery_temperature", "battery.temp"),
+    ("current_now", "chargeIO.currentNow"),
+    ("current_average", "chargeIO.currentAvg"),
+    ("charge_full_at", "chargeIO.fullAt"),
+    ("charge_empty_at", "chargeIO.emptyAt"),
+    ("charge_full_since", "chargeIO.fullSince"),
+    ("charge_speed", "chargeIO.currentNow"),
 )
 
 _POWER_TIMESTAMP_FIELDS = frozenset({"chargeIO.fullAt", "chargeIO.emptyAt", "chargeIO.fullSince"})
+
+_FIELD_TRANSLATION_KEYS = {
+    "battery_percent": "battery",
+    "status": "power_status",
+    "currentWifi.ssid": "wifi_ssid",
+    "connectionType": "connection_type",
+}
 
 
 async def async_setup_entry(
@@ -101,8 +108,8 @@ def _entities_for_device(coordinator: OctiCoordinator, device_id: str) -> list[S
         if _module_field_is_observed(power, field)
     )
     entities.extend(
-        OctiModuleSensor(coordinator, device_id, MODULE_POWER, field, suffix, label)
-        for suffix, label, field in _POWER_FIELDS
+        OctiModuleSensor(coordinator, device_id, MODULE_POWER, field, suffix)
+        for suffix, field in _POWER_FIELDS
         if _module_field_is_observed(power, field)
     )
 
@@ -118,15 +125,15 @@ def _entities_for_device(coordinator: OctiCoordinator, device_id: str) -> list[S
 
     device = _device_record(coordinator, device_id)
     entities.extend(
-        OctiDeviceMetadataSensor(coordinator, device_id, suffix, label, field)
-        for suffix, label, field in _DEVICE_FIELDS
+        OctiDeviceMetadataSensor(coordinator, device_id, suffix, field)
+        for suffix, field in _DEVICE_FIELDS
         if device.get(field) is not None
     )
 
     metadata = _module_data(coordinator, device_id, MODULE_META)
     entities.extend(
-        OctiMetadataSensor(coordinator, device_id, suffix, label, field)
-        for suffix, label, field in _METADATA_FIELDS
+        OctiMetadataSensor(coordinator, device_id, suffix, field)
+        for suffix, field in _METADATA_FIELDS
         if metadata.get(field) is not None
     )
 
@@ -192,12 +199,12 @@ class _OctiSensor(CoordinatorEntity[OctiCoordinator], SensorEntity):
     _attr_has_entity_name = True
 
     def __init__(
-        self, coordinator: OctiCoordinator, device_id: str, suffix: str, name: str
+        self, coordinator: OctiCoordinator, device_id: str, suffix: str, translation_key: str
     ) -> None:
         super().__init__(coordinator)
         self._device_id = device_id
         self._attr_unique_id = f"{device_id}_{suffix}"
-        self._attr_name = name
+        self._attr_translation_key = translation_key
 
     @property
     def device_info(self) -> dict[str, Any]:
@@ -220,13 +227,12 @@ class OctiModuleSensor(_OctiSensor):
         module_id: str,
         field: str,
         suffix: str | None = None,
-        name: str | None = None,
     ) -> None:
         super().__init__(
             coordinator,
             device_id,
             suffix or f"{module_id}_{field}",
-            name or _field_label(field),
+            suffix or _FIELD_TRANSLATION_KEYS[field],
         )
         self._module_id = module_id
         self._field = field
@@ -292,10 +298,9 @@ class OctiDeviceMetadataSensor(_OctiSensor):
         coordinator: OctiCoordinator,
         device_id: str,
         suffix: str,
-        name: str,
         field: str,
     ) -> None:
-        super().__init__(coordinator, device_id, f"device_{suffix}", name)
+        super().__init__(coordinator, device_id, f"device_{suffix}", f"device_{suffix}")
         self._field = field
         if field in {"lastSeen", "addedAt"}:
             self._attr_device_class = SensorDeviceClass.TIMESTAMP
@@ -327,10 +332,9 @@ class OctiMetadataSensor(_OctiSensor):
         coordinator: OctiCoordinator,
         device_id: str,
         suffix: str,
-        name: str,
         field: str,
     ) -> None:
-        super().__init__(coordinator, device_id, f"meta_{suffix}", name)
+        super().__init__(coordinator, device_id, f"meta_{suffix}", f"meta_{suffix}")
         self._field = field
 
     @property
@@ -353,7 +357,7 @@ class OctiClipboardSensor(_OctiSensor):
     _attr_icon = "mdi:clipboard-text-outline"
 
     def __init__(self, coordinator: OctiCoordinator, device_id: str) -> None:
-        super().__init__(coordinator, device_id, "clipboard", "Clipboard")
+        super().__init__(coordinator, device_id, "clipboard", "clipboard")
 
     def _payload(self) -> dict[str, Any]:
         return _module_data(self.coordinator, self._device_id, MODULE_CLIPBOARD)
@@ -390,7 +394,7 @@ class OctiAppsSensor(_OctiSensor):
     _attr_icon = "mdi:apps"
 
     def __init__(self, coordinator: OctiCoordinator, device_id: str) -> None:
-        super().__init__(coordinator, device_id, "apps", "Installed apps")
+        super().__init__(coordinator, device_id, "apps", "apps")
 
     @property
     def available(self) -> bool:
@@ -406,15 +410,6 @@ class OctiAppsSensor(_OctiSensor):
             "installedPackages"
         )
         return len(packages) if isinstance(packages, list) else 0
-
-
-def _field_label(field: str) -> str:
-    return {
-        "battery_percent": "Battery",
-        "status": "Power status",
-        "currentWifi.ssid": "Wi-Fi SSID",
-        "connectionType": "Connection type",
-    }.get(field, field.replace("_", " ").replace(".", " ").title())
 
 
 def _parse_timestamp(value: Any) -> datetime | None:
