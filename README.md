@@ -83,8 +83,8 @@ The **Sync now** button requests an immediate refresh of all devices and modules
 
 ### Interface language
 
-The development version includes English and Italian text for configuration, reauthentication
-and entity labels; see [Unreleased changes](CHANGELOG.md#unreleased) for release availability.
+Starting with [v0.1.5](CHANGELOG.md#015---2026-12-21), setup, reauthentication and entity labels
+are available in English and Italian.
 Home Assistant selects the translated labels using its language settings, with English as the
 fallback for other languages. Entity IDs and names you have customized are preserved on upgrade.
 Device names, Wi-Fi SSIDs and raw protocol values such as `CHARGING` remain unchanged.
