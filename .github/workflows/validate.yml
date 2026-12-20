@@ -36,7 +36,7 @@ jobs:
   tests:
     name: Quality and protocol tests
     runs-on: ubuntu-latest
-    container: python:3.13
+    container: python:3.14
     permissions:
       contents: read
     steps:
@@ -47,11 +47,11 @@ jobs:
       - name: Run format, lint, unit and Home Assistant tests
         run: |
           uv sync --locked
-          uv run ruff format --check .
-          uv run ruff check .
+          uv run --locked ruff format --check .
+          uv run --locked ruff check .
           uv run --locked coverage run -m pytest -q
           uv run --locked coverage xml
-          uv run python scripts/verify_interop_fixtures.py
+          uv run --locked python scripts/verify_interop_fixtures.py
       - uses: codecov/codecov-action@v7
         if: github.ref_type != 'tag'
         continue-on-error: true
@@ -61,20 +61,10 @@ jobs:
           disable_search: true
           fail_ci_if_error: true
 
-  homeassistant-matrix:
-    name: Home Assistant ${{ matrix.homeassistant }}
+  legacy-homeassistant:
+    name: Regression only (Home Assistant 2026.2.3, Python 3.13)
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - homeassistant: "2026.2.3"
-            python: "3.13"
-            test_package: "0.13.316"
-          - homeassistant: "2026.10.2"
-            python: "3.14"
-            test_package: "0.13.373"
-    container: python:${{ matrix.python }}
+    container: python:3.13
     permissions:
       contents: read
     steps:
@@ -82,11 +72,15 @@ jobs:
         uses: actions/checkout@v7
       - name: Set up uv
         uses: astral-sh/setup-uv@v10.0.1
-      - name: Run Home Assistant test suite
-        run: >-
-          uv run --no-project
-          --with pytest-homeassistant-custom-component==${{ matrix.test_package }}
-          pytest -q --timeout=30
+      - name: Test the historical Home Assistant baseline
+        run: |
+          uv run --no-project --with pytest-homeassistant-custom-component==0.13.316 \
+            --with ruff==0.17.8 bash -ec '
+              ruff format --check .
+              ruff check .
+              pytest -q --timeout=30
+              python scripts/verify_interop_fixtures.py
+            '
 
   release-metadata:
     if: github.event_name == 'push' && github.ref_type == 'tag'
