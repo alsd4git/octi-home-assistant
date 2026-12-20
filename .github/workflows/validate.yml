@@ -104,7 +104,7 @@ jobs:
 
   release:
     if: github.event_name == 'push' && github.ref_type == 'tag'
-    needs: [release-metadata, hassfest, hacs, tests, homeassistant-matrix]
+    needs: [release-metadata, hassfest, hacs, tests, legacy-homeassistant]
     runs-on: ubuntu-latest
     permissions:
       contents: write
