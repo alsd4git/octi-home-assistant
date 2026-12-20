@@ -8,8 +8,8 @@ the [README](../README.md#installation). It is not in the HACS default catalog.
 
 The [changelog](../CHANGELOG.md) distinguishes published versions from Unreleased changes. A fix
 on `main` is not automatically part of the latest release. For example, the timestamp fix in
-[PR #4](https://github.com/alsd4git/octi-home-assistant/pull/4) is on `main` but was added after
-v0.1.3. Select the intended release when installing through HACS.
+[PR #4](https://github.com/alsd4git/octi-home-assistant/pull/4) first shipped in
+[v0.1.4](https://github.com/alsd4git/octi-home-assistant/releases/tag/v0.1.4). Select the intended release when installing through HACS.
 
 This is a Home Assistant custom component. An npm or PyPI package is not required for this
 installation path; Home Assistant supplies its runtime dependency environment. Manual copying
@@ -46,9 +46,8 @@ The CI must not fetch an unpinned `main` branch for crypto vectors. Use the full
 
 ## Preparing the next release
 
-1. Select the reviewed fixes to include, using the Unreleased changelog and open issues. For
-   example, [Italian localization #3](https://github.com/alsd4git/octi-home-assistant/issues/3)
-   should be included only after its implementation is accepted.
+1. Select the reviewed changes to include from the Unreleased changelog. Cross-check them
+   against the merged pull requests since the previous tag.
 2. Resolve or explicitly document
    [test dependency maintenance #9](https://github.com/alsd4git/octi-home-assistant/issues/9).
    Keep the Home Assistant/Python compatibility claims aligned with the actual test matrix.
