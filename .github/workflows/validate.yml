@@ -100,7 +100,8 @@ jobs:
           git merge-base --is-ancestor HEAD origin/main
           version="$(jq -er .version custom_components/octi/manifest.json)"
           test "$TAG" = "v$version"
-          grep -F "## [$version] - " CHANGELOG.md | grep -Eq ' - [0-9]{4}-[0-9]{2}-[0-9]{2}$'
+          heading="$(grep -F "## [$version] - " CHANGELOG.md)"
+          [[ "$heading" =~ ^"## [$version] - "[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]
 
   release:
     if: github.event_name == 'push' && github.ref_type == 'tag'
