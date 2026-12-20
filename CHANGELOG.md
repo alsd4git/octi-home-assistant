@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Italian configuration, reauthentication and entity labels, with complete English fallback.
+  Existing entity IDs, user-defined names and raw protocol values are preserved.
+
 ## [0.1.4] - 2026-12-02
 
 ### Fixed

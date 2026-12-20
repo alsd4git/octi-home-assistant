@@ -21,6 +21,106 @@
       "unsupported_encryption": "This Octi encryption mode is not supported yet.",
       "invalid_auth": "The Octi share code or credentials were rejected.",
       "cannot_connect": "Unable to connect to Octi."
+    },
+    "abort": {
+      "already_configured": "This Octi account is already configured.",
+      "reauth_successful": "Re-authentication was successful."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery": {
+        "name": "Battery"
+      },
+      "power_status": {
+        "name": "Power status"
+      },
+      "battery_health": {
+        "name": "Battery health"
+      },
+      "battery_temperature": {
+        "name": "Battery temperature"
+      },
+      "current_now": {
+        "name": "Current now"
+      },
+      "current_average": {
+        "name": "Average current"
+      },
+      "charge_full_at": {
+        "name": "Estimated full"
+      },
+      "charge_empty_at": {
+        "name": "Estimated empty"
+      },
+      "charge_full_since": {
+        "name": "Full since"
+      },
+      "charge_speed": {
+        "name": "Charge speed"
+      },
+      "wifi_ssid": {
+        "name": "Wi-Fi SSID"
+      },
+      "connection_type": {
+        "name": "Connection type"
+      },
+      "device_platform": {
+        "name": "Platform"
+      },
+      "device_client_version": {
+        "name": "Client version"
+      },
+      "device_last_seen": {
+        "name": "Last update"
+      },
+      "device_added_at": {
+        "name": "Added at"
+      },
+      "device_capabilities": {
+        "name": "Capabilities"
+      },
+      "meta_device_label": {
+        "name": "Device label"
+      },
+      "meta_device_type": {
+        "name": "Device type"
+      },
+      "meta_octi_version": {
+        "name": "Octi version"
+      },
+      "meta_octi_git_sha": {
+        "name": "Octi build"
+      },
+      "meta_device_booted_at": {
+        "name": "Device booted"
+      },
+      "meta_android_version": {
+        "name": "Android version"
+      },
+      "meta_android_api_level": {
+        "name": "Android API level"
+      },
+      "meta_android_security_patch": {
+        "name": "Android security patch"
+      },
+      "meta_os_type": {
+        "name": "Operating system"
+      },
+      "meta_os_version": {
+        "name": "OS version"
+      },
+      "clipboard": {
+        "name": "Clipboard"
+      },
+      "apps": {
+        "name": "Installed apps"
+      }
+    },
+    "button": {
+      "sync": {
+        "name": "Sync now"
+      }
     }
   }
 }
