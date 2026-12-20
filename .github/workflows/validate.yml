@@ -36,7 +36,7 @@ jobs:
   tests:
     name: Quality and protocol tests
     runs-on: ubuntu-latest
-    container: python:3.13
+    container: python:3.14
     permissions:
       contents: read
     steps:
@@ -47,11 +47,11 @@ jobs:
       - name: Run format, lint, unit and Home Assistant tests
         run: |
           uv sync --locked
-          uv run ruff format --check .
-          uv run ruff check .
+          uv run --locked ruff format --check .
+          uv run --locked ruff check .
           uv run --locked coverage run -m pytest -q
           uv run --locked coverage xml
-          uv run python scripts/verify_interop_fixtures.py
+          uv run --locked python scripts/verify_interop_fixtures.py
       - uses: codecov/codecov-action@v7
         if: github.ref_type != 'tag'
         continue-on-error: true
@@ -82,11 +82,15 @@ jobs:
         uses: actions/checkout@v7
       - name: Set up uv
         uses: astral-sh/setup-uv@v10.0.1
-      - name: Run Home Assistant test suite
-        run: >-
-          uv run --no-project
-          --with pytest-homeassistant-custom-component==${{ matrix.test_package }}
-          pytest -q --timeout=30
+      - name: Test the historical Home Assistant baseline
+        run: |
+          uv run --no-project --with pytest-homeassistant-custom-component==${{ matrix.test_package }} \
+            --with ruff==0.17.8 bash -ec '
+              ruff format --check .
+              ruff check .
+              pytest -q --timeout=30
+              python scripts/verify_interop_fixtures.py
+            '
 
   release-metadata:
     if: github.event_name == 'push' && github.ref_type == 'tag'
@@ -106,7 +110,8 @@ jobs:
           git merge-base --is-ancestor HEAD origin/main
           version="$(jq -er .version custom_components/octi/manifest.json)"
           test "$TAG" = "v$version"
-          grep -F "## [$version] - " CHANGELOG.md | grep -Eq ' - [0-9]{4}-[0-9]{2}-[0-9]{2}$'
+          heading="$(grep -F "## [$version] - " CHANGELOG.md)"
+          [[ "$heading" =~ ^"## [$version] - "[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]
 
   release:
     if: github.event_name == 'push' && github.ref_type == 'tag'

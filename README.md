@@ -94,22 +94,31 @@ If a device is removed from the Octi account, its Home Assistant entities become
 
 ## Validation and development
 
-The local development checks use `uv`:
+Use Python 3.14.2 or newer in the 3.14 series and `uv` for development. The locked test
+environment uses Home Assistant 2026.10.4 with `pytest-homeassistant-custom-component`
+0.13.375, which pins that exact release. This development requirement leaves the integration’s
+runtime Python minimum unchanged.
 
 ```bash
-uv sync
+uv sync --locked --python 3.14
 uv run ruff format --check .
 uv run ruff check .
 uv run pytest -q
 uv run python scripts/verify_interop_fixtures.py
 ```
 
-The Home Assistant test matrix covers 2026.2.3 with Python 3.13 and 2026.10.2 with Python 3.14. The `pytest-homeassistant-custom-component` package tracks an exact Home Assistant release. Other Home Assistant versions are not individually tested, so compatibility with them is unverified. To run the newer matrix entry locally:
+CI retains two regression-only jobs: Home Assistant 2026.2.3 on Python 3.13 and
+2026.10.2 on Python 3.14. Neither historical environment is a recommended installation
+or a security baseline.
+Other Home Assistant versions are unverified. To reproduce the regression tests locally:
 
 ```bash
+uv run --no-project --python 3.13 \
+  --with pytest-homeassistant-custom-component==0.13.316 \
+  pytest -q --timeout=30
 uv run --no-project --python 3.14 \
   --with pytest-homeassistant-custom-component==0.13.373 \
-  pytest -q
+  pytest -q --timeout=30
 ```
 
 The repository also includes GitHub Actions for Hassfest and HACS validation in [`.github/workflows/validate.yml`](.github/workflows/validate.yml).

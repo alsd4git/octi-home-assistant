@@ -44,4 +44,4 @@ The initial release is read-mostly and intentionally narrow:
 
 - Devices removed from the Octi account are not deleted automatically from the Home Assistant registry. Their entities become unavailable and users remove the registry entry manually when needed.
 
-The current minimum tested baseline is Home Assistant `2026.2.3` with Python `>=3.13.2`. Home Assistant `2026.10.2` is also covered by CI with Python 3.14. Other Home Assistant versions are not individually tested, so their compatibility has not been verified. The integration manifest does not support a minimum-version key, so this policy is documented and enforced through the test matrix.
+Development and CI use Home Assistant `2026.10.4` with Python 3.14.2 or newer in the 3.14 series. CI retains Home Assistant `2026.2.3` with Python 3.13 and `2026.10.2` with Python 3.14 for regression testing only. Other Home Assistant versions are not individually tested, so their compatibility has not been verified. The integration manifest does not support a minimum-version key, so this policy is documented and enforced through the test matrix.
