@@ -107,13 +107,17 @@ uv run pytest -q
 uv run python scripts/verify_interop_fixtures.py
 ```
 
-CI also runs Home Assistant 2026.2.3 on Python 3.13 for regression testing only.
-This historical environment is not a recommended installation or a security baseline.
+CI retains two regression-only jobs: Home Assistant 2026.2.3 on Python 3.13 and
+2026.10.2 on Python 3.14. Neither historical environment is a recommended installation
+or a security baseline.
 Other Home Assistant versions are unverified. To reproduce the regression tests locally:
 
 ```bash
 uv run --no-project --python 3.13 \
   --with pytest-homeassistant-custom-component==0.13.316 \
+  pytest -q --timeout=30
+uv run --no-project --python 3.14 \
+  --with pytest-homeassistant-custom-component==0.13.373 \
   pytest -q --timeout=30
 ```
 

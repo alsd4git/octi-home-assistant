@@ -34,7 +34,7 @@ The read-mostly MVP is implemented and publicly released as [v0.1.3](https://git
 
 ## Phase 4 — release hardening
 
-- **Done:** Add the validation workflow; Hassfest, Ruff, Home Assistant tests and fixture verification pass locally. CI tests both Home Assistant 2026.2.3 and 2026.10.4; HACS validation runs with the repository context in GitHub Actions.
+- **Done:** Add the validation workflow; Hassfest, Ruff, Home Assistant tests and fixture verification pass locally. CI tests Home Assistant 2026.2.3, 2026.10.2 and 2026.10.4; HACS validation runs with the repository context in GitHub Actions.
 - **Done:** Verify a clean installation from the HACS custom repository and an upgrade from the previous release on the maintainer's Home Assistant instance.
 - **Done:** Document revocation/relinking and known limitations.
 - **Done:** Publish the integration releases and have the Octi maintainer list the integration as a HACS-installable community client in the [Octi README](https://github.com/d4rken-org/octi#community-clients-built-and-maintained-by-others).
