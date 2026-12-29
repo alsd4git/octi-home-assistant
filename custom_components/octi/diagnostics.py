@@ -24,6 +24,7 @@ _REDACT_KEYS = {
     CONF_DEVICE_PASSWORD,
     CONF_KEYSET,
     "id",
+    "label",
     "deviceId",
     "sourceDeviceId",
 }

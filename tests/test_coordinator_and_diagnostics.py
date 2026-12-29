@@ -26,7 +26,11 @@ from custom_components.octi.const import (
 )
 from custom_components.octi.coordinator import OctiCoordinator
 from custom_components.octi.diagnostics import async_get_config_entry_diagnostics
-from custom_components.octi.sensor import OctiModuleSensor, _entities_for_device
+from custom_components.octi.sensor import (
+    OctiClipboardSensor,
+    OctiModuleSensor,
+    _entities_for_device,
+)
 from custom_components.octi.sensor import async_setup_entry as async_setup_sensor_entry
 
 ENTRY_DATA = {
@@ -332,6 +336,25 @@ async def test_sensor_creation_requires_observed_module_fields(hass) -> None:
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("size", [255, 256, 4096])
+async def test_clipboard_state_respects_character_limit(hass, size) -> None:
+    entry = _entry()
+    entry.add_to_hass(hass)
+    coordinator = OctiCoordinator(hass, _SequenceClient(), entry)
+    text = "🔒" * size
+    encoded = base64.b64encode(text.encode()).decode()
+    payload = {"type": "SIMPLE_TEXT", "data": encoded}
+    coordinator.data = {
+        "devices": [{"id": "device-1"}],
+        "modules": {"device-1": {MODULE_CLIPBOARD: payload}},
+    }
+    sensor = OctiClipboardSensor(coordinator, "device-1")
+    assert sensor.native_value == (text if size <= 255 else None)
+    assert sensor.extra_state_attributes == {"type": "SIMPLE_TEXT", "data_length": len(encoded)}
+    await coordinator.async_shutdown()
+
+
+@pytest.mark.asyncio
 async def test_sensor_availability_tracks_removed_devices_and_modules(hass) -> None:
     entry = _entry()
     entry.add_to_hass(hass)
@@ -447,7 +470,7 @@ async def test_diagnostics_redact_credentials_and_payload_values(hass) -> None:
     client = _SequenceClient()
     coordinator = OctiCoordinator(hass, client, entry)
     coordinator.data = {
-        "devices": [{"id": "device-1", "platform": "android"}],
+        "devices": [{"id": "device-1", "platform": "android", "label": "private-label"}],
         "modules": {
             "device-1": {
                 MODULE_CLIPBOARD: {"type": "SIMPLE_TEXT", "data": "clipboard-secret"},
@@ -463,6 +486,7 @@ async def test_diagnostics_redact_credentials_and_payload_values(hass) -> None:
     assert "password-1" not in flattened
     assert ENTRY_DATA[CONF_KEYSET] not in flattened
     assert "clipboard-secret" not in flattened
+    assert diagnostics["devices"][0]["label"] == "**REDACTED**"
     assert diagnostics["modules"][0]["device_id"] == "**REDACTED**"
     assert diagnostics["modules"][0]["modules"][MODULE_CLIPBOARD]["sensitive"] is True
 

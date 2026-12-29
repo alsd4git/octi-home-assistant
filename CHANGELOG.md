@@ -7,6 +7,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.6] - 2026-12-29
+
+### Fixed
+
+- Mask the linking payload during setup and reauthentication.
+- Return an unknown state for clipboard text longer than 255 characters to prevent
+  Home Assistant from logging the rejected value. Shorter text is unchanged.
+- Redact device labels from diagnostics.
+
+### Changed
+
+- Start installation instructions with HACS Marketplace search and retain the
+  custom repository fallback.
+
 ## [0.1.5] - 2026-12-21
 
 ### Added
@@ -89,7 +103,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Bounded HTTP response and gzip decompression sizes.
 - Redirect rejection, diagnostics redaction and opt-in handling for sensitive entities.
 
-[Unreleased]: https://github.com/alsd4git/octi-home-assistant/compare/v0.1.5...HEAD
+[Unreleased]: https://github.com/alsd4git/octi-home-assistant/compare/v0.1.6...HEAD
+[0.1.6]: https://github.com/alsd4git/octi-home-assistant/compare/v0.1.5...v0.1.6
 [0.1.5]: https://github.com/alsd4git/octi-home-assistant/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/alsd4git/octi-home-assistant/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/alsd4git/octi-home-assistant/compare/v0.1.2...v0.1.3

@@ -180,6 +180,8 @@ async def test_reauth_updates_credentials_and_keeps_device_id(
             DOMAIN,
             context={"source": SOURCE_REAUTH, "entry_id": entry.entry_id},
         )
+        field = result["data_schema"].schema["linking_payload"]
+        assert field.serialize()["selector"]["text"]["type"] == "password"
         result = await hass.config_entries.flow.async_configure(
             result["flow_id"], {"linking_payload": _linking_payload()}
         )
@@ -200,6 +202,8 @@ async def test_duplicate_linking_payload_aborts_without_creating_entry(
 
     with patch.object(OctiConfigFlow, "_async_join", fake_join):
         first = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
+        field = first["data_schema"].schema["linking_payload"]
+        assert field.serialize()["selector"]["text"]["type"] == "password"
         first = await hass.config_entries.flow.async_configure(
             first["flow_id"], {"linking_payload": _linking_payload()}
         )

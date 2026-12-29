@@ -10,10 +10,9 @@ This project is independent from the Octi Android and web clients and is not an 
 
 ## Status
 
-Early beta. The integration has been exercised against a real Home Assistant Docker installation and the pinned Octi interoperability fixtures. It is not in the HACS default catalog yet.
-
-Install a [published release](https://github.com/alsd4git/octi-home-assistant/releases) through the
-HACS custom repository below. Changes listed under [Unreleased](CHANGELOG.md#unreleased) are
+Early beta. See [Installation](#installation) for the latest
+[published release](https://github.com/alsd4git/octi-home-assistant/releases).
+Changes listed under [Unreleased](CHANGELOG.md#unreleased) are
 development changes and become available in a release only after it is published. The
 [release and HACS checklist](docs/06-hacs-publishing.md) tracks that preparation separately.
 
@@ -38,10 +37,18 @@ peer as empty and log a decode warning; the other modules continue to work.
 
 ## Installation
 
-### HACS custom repository
+### HACS Marketplace
 
-The repository is public and can be installed through HACS as a custom repository. Use the button
-below to open the custom-repository flow in your Home Assistant instance:
+Search the HACS Marketplace for **Octi for Home Assistant**. Select the integration,
+download the latest release and restart Home Assistant. Then go to **Settings →
+Devices & services → Add integration** and search for **Octi**.
+
+If Octi does not appear in search, use the custom repository below.
+[Catalog submission](https://github.com/hacs/default/pull/16875) is pending.
+
+### HACS custom repository fallback
+
+Use this button to open the custom repository in Home Assistant.
 
 [![Open your Home Assistant instance and open this repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?category=integration&repository=octi-home-assistant&owner=alsd4git)
 
@@ -64,7 +71,7 @@ mkdir -p /config/custom_components/octi
 cp -a custom_components/octi/. /config/custom_components/octi/
 ```
 
-Restart Home Assistant after copying the files. HACS default-catalog inclusion will be considered separately after further validation and release work; until then, the custom repository remains the recommended HACS installation path for testers.
+Restart Home Assistant after copying the files.
 
 ## Configuration
 
@@ -75,7 +82,7 @@ Restart Home Assistant after copying the files. HACS default-catalog inclusion w
 
 The linking payload contains account credentials and encryption key material. Treat it as a secret: do not put it in issues, screenshots, shared terminals or logs.
 
-Clipboard and installed-app entities are opt-in. When Octi exposes those modules, enable the entities individually from Home Assistant's entity registry only if you accept that their decrypted values can be visible to the UI, API, automations and recorder. The installed-app entity exposes only the count; the full inventory is not persisted in Home Assistant state.
+Clipboard and installed-app entities are opt-in. When Octi exposes those modules, enable the entities individually from Home Assistant's entity registry only if you accept that their decrypted values can be visible to the UI, API, automations and recorder. Clipboard text longer than 255 characters produces an unknown state. The installed-app entity exposes only the count; the full inventory is not persisted in Home Assistant state.
 
 The integration performs a periodic safety refresh every five minutes. WebSocket change events can request an earlier targeted refresh for the affected module, but event bursts are coalesced for at least 30 seconds. If Octi or the network temporarily fails, the last valid snapshot remains available instead of making every entity unavailable. HTTP 429 responses honor `Retry-After`; when the server omits it, refreshes are paused for 15 minutes before retrying. Reloading the config entry from **Settings → Devices & services** performs an immediate fresh setup.
 
@@ -127,10 +134,10 @@ Other Home Assistant versions are unverified. To reproduce the regression tests 
 
 ```bash
 uv run --no-project --python 3.13 \
-  --with pytest-homeassistant-custom-component==0.13.316 \
+  --with pytest-homeassistant-custom-component==0.13.316 --with habluetooth==5.8.0 \
   pytest -q --timeout=30
 uv run --no-project --python 3.14 \
-  --with pytest-homeassistant-custom-component==0.13.373 \
+  --with pytest-homeassistant-custom-component==0.13.373 --with habluetooth==7.1.2 \
   pytest -q --timeout=30
 ```
 
