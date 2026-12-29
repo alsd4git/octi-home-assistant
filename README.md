@@ -43,12 +43,12 @@ Search the HACS Marketplace for **Octi for Home Assistant**. Select the integrat
 download the latest release and restart Home Assistant. Then go to **Settings →
 Devices & services → Add integration** and search for **Octi**.
 
-If Octi does not appear in search, use the custom repository below.
-[Catalog submission](https://github.com/hacs/default/pull/16875) is pending.
+Octi is in the [HACS default catalog](https://github.com/hacs/default/pull/16875).
+If your local catalog has not refreshed yet, use the custom repository below.
 
 ### HACS custom repository fallback
 
-Use this button to open the custom repository in Home Assistant.
+Use this button to open the repository in Home Assistant.
 
 [![Open your Home Assistant instance and open this repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?category=integration&repository=octi-home-assistant&owner=alsd4git)
 
