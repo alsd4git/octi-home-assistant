@@ -71,9 +71,11 @@ jobs:
           - homeassistant: "2026.2.3"
             python: "3.13"
             test_package: "0.13.316"
+            habluetooth: "5.8.0"
           - homeassistant: "2026.10.2"
             python: "3.14"
             test_package: "0.13.373"
+            habluetooth: "7.1.2"
     container: python:${{ matrix.python }}
     permissions:
       contents: read
@@ -84,8 +86,9 @@ jobs:
         uses: astral-sh/setup-uv@v10.0.1
       - name: Test the historical Home Assistant baseline
         run: |
+          # Use the Bluetooth version from each Core release’s package_constraints.txt.
           uv run --no-project --with pytest-homeassistant-custom-component==${{ matrix.test_package }} \
-            --with ruff==0.17.8 bash -ec '
+            --with habluetooth==${{ matrix.habluetooth }} --with ruff==0.17.8 bash -ec '
               ruff format --check .
               ruff check .
               pytest -q --timeout=30

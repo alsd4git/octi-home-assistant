@@ -134,10 +134,10 @@ Other Home Assistant versions are unverified. To reproduce the regression tests 
 
 ```bash
 uv run --no-project --python 3.13 \
-  --with pytest-homeassistant-custom-component==0.13.316 \
+  --with pytest-homeassistant-custom-component==0.13.316 --with habluetooth==5.8.0 \
   pytest -q --timeout=30
 uv run --no-project --python 3.14 \
-  --with pytest-homeassistant-custom-component==0.13.373 \
+  --with pytest-homeassistant-custom-component==0.13.373 --with habluetooth==7.1.2 \
   pytest -q --timeout=30
 ```
 
