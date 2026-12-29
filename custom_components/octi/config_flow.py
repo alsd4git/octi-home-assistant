@@ -9,6 +9,7 @@ from typing import Any
 import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.selector import TextSelector, TextSelectorConfig, TextSelectorType
 
 from .api import OctiApiClient, OctiApiError, OctiAuthenticationError
 from .const import (
@@ -21,6 +22,14 @@ from .const import (
     DOMAIN,
 )
 from .linking import LinkingData, LinkingPayloadError, decode_linking_payload
+
+_LINKING_SCHEMA = vol.Schema(
+    {
+        vol.Required("linking_payload"): TextSelector(
+            TextSelectorConfig(type=TextSelectorType.PASSWORD)
+        ),
+    }
+)
 
 
 class OctiConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -62,11 +71,7 @@ class OctiConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         return self.async_show_form(
             step_id="user",
-            data_schema=vol.Schema(
-                {
-                    vol.Required("linking_payload"): str,
-                }
-            ),
+            data_schema=_LINKING_SCHEMA,
             errors=errors,
         )
 
@@ -114,11 +119,7 @@ class OctiConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         return self.async_show_form(
             step_id="reauth_confirm",
-            data_schema=vol.Schema(
-                {
-                    vol.Required("linking_payload"): str,
-                }
-            ),
+            data_schema=_LINKING_SCHEMA,
             errors=errors,
         )
 

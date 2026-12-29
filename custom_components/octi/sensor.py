@@ -6,7 +6,7 @@ from datetime import datetime
 from typing import Any
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
-from homeassistant.const import PERCENTAGE
+from homeassistant.const import MAX_LENGTH_STATE_STATE, PERCENTAGE
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.device_registry import DeviceEntryType
 from homeassistant.helpers.entity import EntityCategory
@@ -373,12 +373,11 @@ class OctiClipboardSensor(_OctiSensor):
 
     @property
     def native_value(self) -> str | None:
-        payload = self._payload()
-        if payload.get("type") == "EMPTY":
-            return "Empty"
-        if payload.get("type") != "SIMPLE_TEXT":
+        # Core can log the entire value when it rejects an oversized state.
+        text = clipboard_value(self._payload())
+        if text is not None and len(text) > MAX_LENGTH_STATE_STATE:
             return None
-        return clipboard_value(payload)
+        return text
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
