@@ -2,9 +2,10 @@
 
 ## Current distribution
 
-The recommended installation path is a **GitHub release through the HACS custom repository**.
-The repository is public, publishes releases and provides a one-click HACS installation link in
-the [README](../README.md#installation). It is not in the HACS default catalog.
+Search for Octi in the HACS Marketplace first. While the
+[default catalog submission](https://github.com/hacs/default/pull/16875) is pending,
+use the [custom repository fallback](../README.md#hacs-custom-repository-fallback)
+to install a published release if Octi is missing from search.
 
 The [changelog](../CHANGELOG.md) distinguishes published versions from Unreleased changes. A fix
 on `main` is not automatically part of the latest release. For example, the timestamp fix in
@@ -15,9 +16,8 @@ This is a Home Assistant custom component. An npm or PyPI package is not require
 installation path; Home Assistant supplies its runtime dependency environment. Manual copying
 remains available for development and systems without HACS.
 
-[Issue #10](https://github.com/alsd4git/octi-home-assistant/issues/10) tracks the next release and
-the optional default-catalog proposal. It does not imply that publication or submission has
-already happened.
+[Issue #10](https://github.com/alsd4git/octi-home-assistant/issues/10) tracks releases
+and catalog inclusion.
 
 ## Repository requirements
 
@@ -70,22 +70,12 @@ The CI must not fetch an unpinned `main` branch for crypto vectors. Use the full
 These are preparation steps, not an instruction to merge or publish automatically. Release tags
 and published releases require explicit maintainer authorization.
 
-## Optional HACS default-catalog submission
+## HACS default catalog submission
 
-A custom repository is enough for early testers. Default-catalog inclusion can improve discovery
-once the release and compatibility work is accepted. It uses the existing GitHub account and
-repository; it does not require opening an npm or PyPI account.
-
-Before a submission, recheck the [current HACS requirements](https://www.hacs.xyz/docs/publish/include/).
-The owner or a major contributor must submit it. The repository must work as a custom repository,
-be public on GitHub, pass HACS validation without errors or ignores, pass Hassfest, and have a
-full GitHub release published after the checks pass. A tag alone does not meet the submission
-requirement.
-
-After separate approval to submit, follow the current `hacs/default` instructions from a dedicated
-branch in the submitter's fork. Check the integration domain, manifest, brand assets, license and
-repository metadata, and fill in the submission template accurately. Keep the README's
-custom-repository status until catalog inclusion has actually been accepted.
+Track review on [hacs/default#16875](https://github.com/hacs/default/pull/16875).
+Keep the release and validation links current and verify Marketplace discovery
+after acceptance. The [HACS requirements](https://www.hacs.xyz/docs/publish/include/)
+include a full GitHub release after successful Hassfest and HACS checks.
 
 The current HACS display name is **Octi for Home Assistant** so the community integration is not mistaken for a first-party Octi client. The technical domain remains `octi` for existing installations.
 
